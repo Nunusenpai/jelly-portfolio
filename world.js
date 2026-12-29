@@ -612,15 +612,18 @@ for(const panel of all('details')){
 
 const tide=$('#tide'),water=tide.getContext('2d'),seaPhoto=new Image(),gloss=document.createElement('canvas')
 let tideFrame=0,paintedAt=-100
-// The rest of the scene stays still relative to the water as a small wake travels along it.
+// Sample the same surface for pointer hit testing, the crab and the painted rim.
+let tideLevel=null
 let tidePointer=null,lastTideTick=0
 const wakeStep=8
 let heights=[],speeds=[]
 window.addEventListener('pointermove',e=>{
  const bounds=tide.parentElement.getBoundingClientRect()
  const y=e.clientY-bounds.top
- tidePointer=motion.matches&&e.pointerType==='mouse'&&!modal.open&&y>=0&&y<=bounds.height+15
-  ?{x:e.clientX-bounds.left,y:y/bounds.height}:null
+ const x=e.clientX-bounds.left
+ const edge=tideLevel?.(x)??bounds.height
+ tidePointer=motion.matches&&e.pointerType==='mouse'&&!modal.open&&y>=0&&y<=edge+10
+  ?{x,y:Math.min(1,y/bounds.height)}:null
 },{passive:true})
 window.addEventListener('blur',()=>tidePointer=null)
 document.documentElement.addEventListener('pointerleave',()=>tidePointer=null)
@@ -658,6 +661,14 @@ function drawTide(ms){
    const u=x/w
    return wakeAt(x)+h+7+15*Math.sin(Math.PI*u)+4*Math.sin(u*8+time*.46)+3*Math.sin(u*15-time*.46)+1.4*Math.sin(x*.043+time*.69)+.6*Math.cos(x*.12-time)
   }
+  tideLevel=level
+  const foot=progress+walker.clientWidth/2
+  const slope=Math.atan2(level(foot+14)-level(foot-14),28)
+  // Fade out the extra wave height at the jump peak so the claws still reach the text.
+  const phase=(ms-bumpTime)/540
+  const grounded=phase<0||phase>=.8?1:phase<.42?1-phase/.42:(phase-.42)/.38
+  walker.style.translate='0 '+((level(foot)-h)*grounded)+'px'
+  walker.style.rotate=(slope*.7*grounded)+'rad'
   const rim=new Path2D()
   for(let x=0;x<=w+2;x+=2)rim.lineTo(x,level(x))
   const surfacePath=new Path2D(rim)
