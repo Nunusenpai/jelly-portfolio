@@ -21,17 +21,12 @@ paperReader.innerHTML=`
 <p><a href="https://github.com/Nunusenpai">github.com/Nunusenpai</a> ·
 <a href="https://www.linkedin.com/in/nunu-rai-771281261/">linkedin.com/in/nunu-rai-771281261</a></p>
 <h3>Personal statement</h3>
-<p><b>Aspiring AI engineer and full stack developer targeting a First or 2</b>:1. Currently pursuing a BSc in Computer Science at the University of Westminster in my Final Year. Proactive about building apps and different projects. With several years of leadership and operations management experience in healthcare, I bring strong analytical thinking, problem-solving skills and a commitment to continuous learning.</p>
+<p>I’m an aspiring AI engineer and full stack developer targeting a First or 2:1. Currently pursuing a BSc in Computer Science at the University of Westminster in my Final Year. Proactive about building apps and different projects. With several years of leadership and operations management experience in healthcare, I bring strong analytical thinking, problem-solving skills and a commitment to continuous learning.</p>
 <h3>Education</h3>
 <strong>BSc Computer Science</strong>
-<p>University of Westminster 2024 – Present (Expected 2027)</p>
+<p>University of Westminster</p>
+<p>2024 – Present (Expected 2027)</p>
 <p><b>Modules</b>: Machine Learning &amp; Data Mining, Game Engine Architecture, Object-Oriented Programming, Database Systems, Client-Server Architectures, Applied AI, Cyber Security, Operational Research &amp; Optimisation, Software Development (Python, Java), Web Design &amp; Development (HTML, CSS, JavaScript), Trends in Computer Science, Maths for Computing, Computer Systems Fundamentals.</p>
-<p>Orthodontic Nursing — Orthodontic Team Training Jul 2023</p>
-<p>Dental Practice Management — Dental Nurse Network Aug 2021</p>
-<p>NEBDN Oral Health Education — NEBDN Oct 2020</p>
-<p>Dental Radiography — British Dental Association Sep 2020</p>
-<p>Diploma in Dental Nursing — Tempdent Dental Agency Ltd Jun 2017</p>
-<p>GCSE Maths, GCSE English, BTEC Applied Science – Plumstead Manor Sixth Form 2014</p>
 <h3>Technical skills</h3>
 <p><b>Languages</b>: Python, Java, JavaScript, SQL</p>
 <p><b>Web Development</b>: HTML, CSS, Django, Jersey (JAX-RS), Streamlit, Tomcat</p>
@@ -41,27 +36,28 @@ paperReader.innerHTML=`
 <p><b>Development Tools</b>: Visual Studio Code, IDLE Python, Apache NetBeans IDE, Maven, Postman, Trello</p>
 <p><b>Other Skills</b>: Problem Solving, Analytical Thinking, Quick to adapt, Clear communication, Leadership, Teamwork, Attention to Detail, Cross-functional Collaboration</p>
 <h3>Projects</h3>
+<strong>RetinaScope | Final-year research project in progress</strong>
+<p>Designed a study to test how image preprocessing affects diabetic retinopathy grading. The plan compares five-grade predictions on APTOS and IDRiD and checks Grad-CAM heatmaps against annotated lesions.</p>
 <strong>Breast cancer survival prediction | Python, scikit-learn</strong>
 <p>Capped a regression tree at depth 5, reducing its node count by 94% (825 to 49) and mean absolute error on the test set by 26% (29.06 to 21.38 months).</p>
 <strong>MLOps Pipeline Management API | Java, Jersey, Maven</strong>
 <p>Built a REST API to register models within workspaces and track evaluation metrics for each model. Mapped application errors to HTTP responses and logged requests and responses. Deployed the WAR file on Tomcat 9 and documented how to test endpoints using curl.</p>
+<h3>Additional projects</h3>
 <strong>Team directory | Python, Django, openpyxl • Group project</strong>
 <p>Developed the Teams dashboard, detail and settings pages for a messaging application. Wrote an Excel importer that cleans spreadsheet errors and standardises team data before import.</p>
 <strong>Flower &amp; Coffee | Python, HTML, CSS, JavaScript</strong>
 <p>Built a responsive photography portfolio and an editor so the photographer can update galleries without changing code. Added enquiry form validation and email delivery through Brevo.</p>
-<strong>RetinaScope | Final-year research project in progress</strong>
-<p>Designed a study to test how image preprocessing affects diabetic retinopathy grading. The plan compares five-grade predictions on APTOS and IDRiD and checks Grad-CAM heatmaps against annotated lesions.</p>
-<h3>Professional experience</h3>
-<p>While my prior professional experience was in healthcare management, I developed crucial transferable skills such as leadership, data reporting, client focused, team coordination, problem-solving and technology-driven process optimisation.</p>
-<strong>Locum Nurse | Dental Beauty Oct 2021 – Currently</strong>
-<p>Part-time locum nurse while working on my education</p>
-<strong>CQC Registered Dental Practice Manager | NEO Orthodontics Ltd / Portman Smile Oct 2021 – Sep 2024</strong>
+<h3>Work experience</h3>
+<p>While my prior professional experience was in healthcare management, I developed crucial transferable skills such as leadership, data reporting, client focus, team coordination, problem-solving and technology-driven process optimisation.</p>
+<strong>Freelance Web Developer | Self-employed Oct 2021 – Currently</strong>
+<p>Undertaking flexible part time locum dental nursing alongside my Computer Science degree and freelance web development work.</p>
+<strong>CQC Registered Dental Practice Manager NEO Orthodontics Ltd / Portman Smile Oct 2021 – Sep 2024</strong>
 <p>Manage an orthodontic practice at Portman Smile Clinic. Maintained a referral database, produced performance and financial reports and used appointment data to plan clinic capacity. Led recruitment, staff training and compliance audits.</p>
-<strong>Minor Oral Surgery Manager | East Village Dental Feb 2021 – Oct 2021</strong>
+<strong>Minor Oral Surgery Manager East Village Dental Feb 2021 – Oct 2021</strong>
 <p>Coordinated clinics across three London practices using SOE software. Managed bookings and staff rotas tracked referrals and reported service performance.</p>
 <p>Earlier experience in dental nursing and administration, 2013–2021.</p>
 <h3>Extras</h3>
-<p><b>Languages</b>: English (Fluent), Nepali (Fluent), Hindi (Fluent)</p>
+<p><b>Languages</b>: English, Nepali, Hindi</p>
 <p><b>Interests</b>: AI engineering, Software Development, UI Design, Creative Coding, playing computer games, Building PC, Exploring Nature. Researching Random Interesting Subjects.</p>
 <p><b>Availability</b>: Immediately available for full-time positions</p>
 <h3>References</h3>
