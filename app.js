@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const jobs=[
-['Oct 2021 – Sep 2023','Dental Practice Manager','NEO Orthodontics Ltd / Portman Smile Clinic','Managed referral data and performance reports, planned clinic capacity and led recruitment, staff training and compliance audits.'],
+['Oct 2021 – Present','Freelance Web Developer','Self-employed','I build websites for clients alongside my Computer Science degree and part-time work as a locum dental nurse.'],
+['Oct 2021 – Sep 2024','CQC Registered Dental Practice Manager','NEO Orthodontics Ltd / Portman Smile Clinic','Managed referral data and performance reports, planned clinic capacity and led recruitment, staff training and compliance audits.'],
 ['Feb – Oct 2021','Minor Oral Surgery Manager','East Village Dental','Coordinated bookings, staff rotas, referrals and reporting across three London practices using SOE software.'],
 ['2013–2021','Dental nursing and administration','Earlier healthcare roles','']]
 const courses=[
@@ -134,6 +135,7 @@ const answers=[
 [/looking for|open to|opportunit|available|start date|career goal|dream job|what.*role|future plan/, 'Nunu is looking for a software engineering role starting in 2027. She’s especially interested in building applications around machine learning models.'],
 [/current project|working on|final.year project|dissertation|retina|research/, 'Her current project is RetinaScope. She’s studying how preprocessing retinal photos affects diabetic retinopathy grading and whether Grad-CAM highlights annotated lesions.'],
 [/achievement|proud|biggest win|measurable|impressive/, 'In her breast cancer survival project, Nunu trimmed a regression tree from 825 nodes to 49. Test-set mean absolute error fell by 26%.'],
+[/freelanc|self.employed|current job|where does nunu work|work now|currently work/, 'Nunu has worked as a freelance web developer since October 2021. She also studies Computer Science and works part time as a locum dental nurse.'],
 [/leadership|managed|management experience|manager/, 'Nunu coordinated oral surgery clinics across three London practices. As a dental practice manager, she led recruitment, training and audits and used appointment data to plan capacity.'],
 [/programming language|code in|coding language/, 'Nunu works with Python, Java, JavaScript and SQL. She also uses HTML and CSS for web interfaces.'],
 [/machine learning|\bml\b|healthcare ai|artificial intelligence/, 'Nunu’s ML work includes breast cancer survival prediction and RetinaScope. Ask about either project for the methods and results so far.'],
@@ -147,7 +149,7 @@ const answers=[
 [/github/,'Find Nunu at github.com/Nunusenpai.'],
 [/speak|languages?\b|nepali/,'Nunu speaks English, Nepali and Hindi.'],
 [/education|study|studied|training|qualif|degree|certificate/,courses.map(c=>c[1]+' ('+c[0]+')').join(', ')+'.'],
-[/experience|career|job|clinic|dental|dentistry|history|work history/,jobs.map(j=>j[1]+' at '+j[2]+' ('+j[0]+')').join('. ')+'.'],
+[/experience|career|job|clinic|dental|dentistry|history|work history/,jobs.map(j=>j[1]+(j[2]==='Self-employed'?' (self-employed)':' at '+j[2])+' ('+j[0]+')').join('. ')+'.'],
 [/skill|stack|programming|tool|technolog/,'Nunu’s toolkit includes '+all('#skills span').map(x=>x.innerText).join(', ')+'.'],
 ...all('article').map((a,i)=>[[/retina|research|healthcare ai/,/breast|cancer|survival/,/java|api|mlops/,/photo|flower|coffee/,/team|django/][i],a.querySelector('h3').textContent+': '+[...a.querySelectorAll('p')].map(p=>p.textContent).join(' ')]),
 [/project|built|build|work|portfolio/,'Nunu’s projects include RetinaScope, breast cancer survival prediction, an MLOps API, Flower & Coffee and a Django team directory. Ask about any one!'],
