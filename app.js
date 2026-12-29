@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const jobs=[
-['Oct 2021 – Present','Freelance Web Developer','Self-employed','I build websites for clients alongside my Computer Science degree and part-time work as a locum dental nurse.'],
+['Oct 2024 – Present','Freelance Web Developer','Self-employed','I build websites for clients alongside my Computer Science degree and part-time work as a locum dental nurse.'],
 ['Oct 2021 – Sep 2024','CQC Registered Dental Practice Manager','NEO Orthodontics Ltd / Portman Smile Clinic','Managed referral data and performance reports, planned clinic capacity and led recruitment, staff training and compliance audits.'],
 ['Feb – Oct 2021','Minor Oral Surgery Manager','East Village Dental','Coordinated bookings, staff rotas, referrals and reporting across three London practices using SOE software.'],
 ['2013–2021','Dental nursing and administration','Earlier healthcare roles','']]
@@ -50,7 +50,7 @@ paperReader.innerHTML=`
 <p>Built a responsive photography portfolio and an editor so the photographer can update galleries without changing code. Added enquiry form validation and email delivery through Brevo.</p>
 <h3>Work experience</h3>
 <p>While my prior professional experience was in healthcare management, I developed crucial transferable skills such as leadership, data reporting, client focus, team coordination, problem-solving and technology-driven process optimisation.</p>
-<strong>Freelance Web Developer | Self-employed Oct 2021 – Currently</strong>
+<strong>Freelance Web Developer | Self-employed Oct 2024 – Currently</strong>
 <p>Undertaking flexible part time locum dental nursing alongside my Computer Science degree and freelance web development work.</p>
 <strong>CQC Registered Dental Practice Manager NEO Orthodontics Ltd / Portman Smile Oct 2021 – Sep 2024</strong>
 <p>Manage an orthodontic practice at Portman Smile Clinic. Maintained a referral database, produced performance and financial reports and used appointment data to plan clinic capacity. Led recruitment, staff training and compliance audits.</p>
@@ -135,7 +135,7 @@ const answers=[
 [/looking for|open to|opportunit|available|start date|career goal|dream job|what.*role|future plan/, 'Nunu is looking for a software engineering role starting in 2027. She’s especially interested in building applications around machine learning models.'],
 [/current project|working on|final.year project|dissertation|retina|research/, 'Her current project is RetinaScope. She’s studying how preprocessing retinal photos affects diabetic retinopathy grading and whether Grad-CAM highlights annotated lesions.'],
 [/achievement|proud|biggest win|measurable|impressive/, 'In her breast cancer survival project, Nunu trimmed a regression tree from 825 nodes to 49. Test-set mean absolute error fell by 26%.'],
-[/freelanc|self.employed|current job|where does nunu work|work now|currently work/, 'Nunu has worked as a freelance web developer since October 2021. She also studies Computer Science and works part time as a locum dental nurse.'],
+[/freelanc|self.employed|current job|where does nunu work|work now|currently work/, 'Nunu has worked as a freelance web developer since October 2024. She also studies Computer Science and works part time as a locum dental nurse.'],
 [/leadership|managed|management experience|manager/, 'Nunu coordinated oral surgery clinics across three London practices. As a dental practice manager, she led recruitment, training and audits and used appointment data to plan capacity.'],
 [/programming language|code in|coding language/, 'Nunu works with Python, Java, JavaScript and SQL. She also uses HTML and CSS for web interfaces.'],
 [/machine learning|\bml\b|healthcare ai|artificial intelligence/, 'Nunu’s ML work includes breast cancer survival prediction and RetinaScope. Ask about either project for the methods and results so far.'],
