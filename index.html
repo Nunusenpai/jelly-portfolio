@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nunu Rai — Portfolio</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="pearl.css">
+  </head>
+
+  <body>
+    <i data-icon="symbols"></i>
+
+    <!-- Welcome screen -->
+    <div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-name">
+      <canvas id="welcome-sea" aria-hidden="true"></canvas>
+      <div class="welcome-content">
+        <canvas id="welcome-jelly" width="480" height="390" aria-hidden="true"></canvas>
+        <small>Portfolio</small>
+        <div id="welcome-name">Nunu Rai</div>
+        <button class="pill" id="enter-site">Enter portfolio</button>
+      </div>
+    </div>
+    <script>
+      if ((!location.hash || location.hash === '#home') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const welcomeScreen = document.getElementById('welcome')
+        welcomeScreen.hidden = false
+        setTimeout(() => { if (!welcomeScreen.dataset.ready) welcomeScreen.hidden = true }, 4500)
+      }
+    </script>
+
+    <!-- Navigation -->
+    <header>
+      <canvas id="tide" aria-hidden="true"></canvas>
+      <a class="brand" href="#home">Nunu Rai</a>
+      <nav></nav>
+      <a class="pill solid" href="#contact">Contact me</a>
+      <button id="menu" aria-label="Toggle navigation">☰</button>
+      <canvas aria-hidden="true" id="crab" width="22" height="12"></canvas>
+    </header>
+
+    <main>
+
+      <!-- Home — introduction and social links -->
+      <section id="home">
+        <canvas id="shoal" aria-hidden="true"></canvas>
+        <canvas id="land" aria-hidden="true"></canvas>
+        <div class="intro">
+          <small> &nbsp; London, UK &nbsp; / &nbsp; BSc Computer Science</small>
+          <h1>Hi, I’m <em>Nunu Rai.</em></h1>
+          <p>
+            BSc Computer Science at the University of Westminster. <br>
+          I enjoy building apps and computer tools. <br>
+    
+          </p>
+          <div class="row">
+            <a class="pill solid" href="#projects">My projects</a>
+            <button class="pill cv">Read CV</button>
+          </div>
+          <div class="links">
+            <a href="https://github.com/Nunusenpai">GitHub</a>
+            <a href="https://www.linkedin.com/in/nunu-rai-771281261/">LinkedIn</a>
+          </div>
+        </div>
+        <button id="time" aria-label="Switch pearl and night themes">☾ &nbsp; Night mode</button>
+      </section>
+
+      <!-- About me -->
+      <section id="about">
+        <small>About me</small>
+        <h2>I started my career in clinics and now in <em>tech</em></h2>
+        <p>
+          Before studying computer science, I managed specialist surgery clinics across three
+          London practices.<br>
+        My background in specialist practice management has also inspired me to explore healthcare AI. <br>
+          I’m interested in AI engineering and turning machine learning models into practical applications.
+          
+        </p>
+        <p>
+          I'm currently working on my final-year project, <b>RetinaScope.</b> It is a study on how the way we prepare retinal
+          images affects a model’s predictions.<br>
+          Outside my university work and tech world, I also enjoy playing games, exploring nature and building pc.
+          <a href="https://github.com/Nunusenpai#-my-little-arcade">my GitHub profile</a>.
+        </p>
+      </section>
+
+      <!-- Projects — one article per project -->
+      <section id="projects">
+        <div class="work-heading">
+          <h2>Projects</h2>
+          <p>From retinal image research to web apps, here’s what I’ve been building.</p>
+        </div>
+        <div class="showcase">
+
+          <article class="retina">
+            <details>
+              <summary>
+                <span class="project-cover" aria-hidden="true"></span>
+                <h3>RetinaScope</h3>
+                <span class="project-caption">
+                  <span>Healthcare AI · In progress</span>
+                  <span class="project-action">View project</span>
+                </span>
+              </summary>
+              <small>Research in progress</small>
+              <p>
+              I'm testing how image preprocessing affects diabetic retinopathy grading accuracy and using Grad-CAM to explore which retinal regions influence each prediction.
+              </p>
+              <p>
+              My study will compare five-grade predictions on APTOS and IDRiD and
+              check Grad-CAM heatmaps against annotated lesions.
+              </p>
+            </details>
+          </article>
+
+          <article class="survival">
+            <details>
+              <summary>
+                <span class="project-cover" aria-hidden="true"></span>
+                <h3>Survival prediction</h3>
+                <span class="project-caption">
+                  <span>Breast cancer · ML</span>
+                  <span class="project-action">View project</span>
+                </span>
+              </summary>
+              <small>Breast cancer survival prediction · Python / scikit-learn</small>
+              <p>
+              A smaller regression tree reduced mean absolute error on the test set by
+              26%.
+              </p>
+              <p>
+              Limiting the tree to depth five cut its size from 825 nodes to 49.
+              Mean absolute error fell from 29.06 to 21.38 months.
+              </p>
+              <a
+              href="https://github.com/Nunusenpai/breast-cancer-survival-prediction"
+              >
+              View on GitHub
+              </a>
+            </details>
+          </article>
+
+          <article class="pipeline">
+            <details>
+              <summary>
+                <span class="project-cover" aria-hidden="true"></span>
+                <h3>MLOps Pipeline API</h3>
+                <span class="project-caption">
+                  <span>Backend engineering</span>
+                  <span class="project-action">View project</span>
+                </span>
+              </summary>
+              <small>Java / Jersey / Maven</small>
+              <p>
+              A REST API to manage machine learning workspaces, models and evaluation metrics.
+              </p>
+              <p>
+              I mapped application errors to HTTP responses, logged requests and
+              responses, deployed on Tomcat 9 and documented endpoint tests with
+              curl.
+              </p>
+              <a href="https://github.com/Nunusenpai/mlops-pipeline-api">View on GitHub</a>
+            </details>
+          </article>
+
+          <article class="flowers">
+            <details>
+              <summary>
+                <span class="project-cover" aria-hidden="true"></span>
+                <h3>Flower & Coffee</h3>
+                <span class="project-caption">
+                  <span>Photography portfolio</span>
+                  <span class="project-action">View project</span>
+                </span>
+              </summary>
+              <small>Python / HTML / CSS / JavaScript</small>
+              <p>
+              A photography portfolio with an editor for updating galleries without
+              touching code.
+              </p>
+              <p>
+              I built the responsive site and added enquiry validation and email
+              delivery through Brevo. My client can sign in to personalise their galleries, upload images, edit content without touching code.
+              </p>
+              <a href="https://flowerncoffee.sangi3.workers.dev/">Visit website</a>
+            </details>
+          </article>
+
+          <article class="teams">
+            <details>
+              <summary>
+                <span class="project-cover" aria-hidden="true"></span>
+                <h3>Team directory</h3>
+                <span class="project-caption">
+                  <span>Django · Group project</span>
+                  <span class="project-action">View project</span>
+                </span>
+              </summary>
+              <small>Django / openpyxl / Group project</small>
+              <p>
+              A team dashboard and Excel importer for a messaging application for SKY company employees.
+              </p>
+              <p>
+              I developed the dashboard, detail and settings pages. My importer
+              cleans spreadsheet errors and standardises records before importing
+              them.
+              </p>
+              <a href="https://github.com/jrsdc/django_unchained_project">View on GitHub</a>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills — grouped by category -->
+      <section id="skills">
+        <small>Skills</small>
+        <h2>My <em>toolkit.</em></h2>
+
+        <div class="category">
+          <h3>Frontend</h3>
+          <div class="row">
+            <span class="tag"><i data-icon="html"></i>HTML</span>
+            <span class="tag"><i data-icon="css"></i>CSS</span>
+            <span class="tag"><i data-icon="javascript"></i>JavaScript</span>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3>Backend & databases</h3>
+          <div class="row">
+            <span class="tag"><i data-icon="python"></i>Python</span>
+            <span class="tag"><i data-icon="java"></i>Java</span>
+            <span class="tag"><i data-icon="django"></i>Django</span>
+            <span class="tag"><i data-icon="jersey"></i>Jersey</span>
+            <span class="tag"><i data-icon="sql"></i>SQL</span>
+            <span class="tag"><i data-icon="tomcat"></i>Tomcat</span>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3>Machine learning & vision</h3>
+          <div class="row">
+            <span class="tag"><i data-icon="pytorch"></i>PyTorch</span>
+            <span class="tag"><i data-icon="scikit-learn"></i>scikit-learn</span>
+            <span class="tag"><i data-icon="opencv"></i>OpenCV</span>
+            <span class="tag"><i data-icon="pillow"></i>Pillow</span>
+            <span class="tag"><i data-icon="gradcam"></i>pytorch-grad-cam</span>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3>Data & visualisation</h3>
+          <div class="row">
+            <span class="tag"><i data-icon="numpy"></i>NumPy</span>
+            <span class="tag"><i data-icon="pandas"></i>pandas</span>
+            <span class="tag"><i data-icon="matplotlib"></i>Matplotlib</span>
+            <span class="tag"><i data-icon="jupyter"></i>Jupyter</span>
+            <span class="tag"><i data-icon="streamlit"></i>Streamlit</span>
+          </div>
+        </div>
+
+        <div class="category">
+          <h3>Development tools</h3>
+          <div class="row">
+
+            <span class="tag"><i data-icon="maven"></i>Maven</span>
+            <span class="tag"><i data-icon="postman"></i>Postman</span>
+            <span class="tag"><i data-icon="trello"></i>Trello</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience — edit job entries in app.js -->
+      <section id="experience">
+        <small>Experience</small>
+        <h2>Work <em>history.</em></h2>
+      </section>
+
+      <!-- Education — edit courses in app.js -->
+      <section id="education">
+        <small>Education</small>
+        <h2>Study & <em>training.</em></h2>
+      </section>
+
+      <!-- Contact links -->
+      <section id="contact">
+        <small>Contact</small>
+        <h2>Let’s <em>talk.</em></h2>
+        <p>
+          I’m looking for an AI engineering role starting in 2027
+        </p>
+        <div class="row">
+          <a
+            class="pill solid"
+            target="_blank"
+            rel="noopener"
+            href="https://outlook.live.com/mail/0/deeplink/compose?to=sangi3%40hotmail.com"
+          >
+            Email me
+          </a>
+          <a class="pill" href="https://github.com/Nunusenpai">GitHub</a>
+          <a class="pill" href="https://www.linkedin.com/in/nunu-rai-771281261/">LinkedIn</a>
+          <button class="pill cv">Read CV</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- CV reader — content is assembled in app.js -->
+    <dialog>
+      <div class="row">
+        <b>Nunu Rai</b>
+        <a class="pill" href="Nunu-Rai.pdf" download>Download CV</a>
+        <button class="close" aria-label="Close CV">×</button>
+      </div>
+      <div id="reader">
+      </div>
+    </dialog>
+
+    <!-- N-ai chat — edit answers in app.js -->
+    <button id="ask" class="pill"><i data-icon="cat"></i>Ask N-ai</button>
+    <aside id="chat" hidden>
+      <div class="row">
+        <b>N-ai</b>
+        <button class="close" aria-label="Close chat">×</button>
+      </div>
+      <div id="log" aria-live="polite">
+        <p>
+          Hi, I’m N-ai! Ask me about Nunu’s projects, her move from healthcare to
+          tech, or something fun.
+        </p>
+      </div>
+      <button class="tag">Projects</button>
+      <button class="tag">Skills</button>
+      <button class="tag">Career</button>
+      <button class="tag">Fun fact</button>
+      <button class="tag">CV</button>
+      <form>
+        <input required maxlength="400" placeholder="Ask me about Nunu…" aria-label="Question">
+        <button class="pill solid" aria-label="Send">Send</button>
+      </form>
+    </aside>
+    <canvas id="jelly"></canvas>
+
+    <!-- Supporting files -->
+    <script src="assets.js"></script>
+    <script src="app.js"></script>
+    <script src="world.js"></script>
+  </body>
+</html>
