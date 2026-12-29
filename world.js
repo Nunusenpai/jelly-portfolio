@@ -134,10 +134,11 @@ function swim(t,dt,dark,ink){
  c.scale(scale*.63,.65-pulse*.06)
  cloud(c,t)
  c.restore()
- c.save();c.translate(x,y)
- c.shadowColor='#9079fa';c.shadowBlur=7+2*Math.sin(t*2)
+ c.save();c.translate(x,y);c.scale(2,2)
+ c.shadowColor='#9079fa';c.shadowBlur=10+2*Math.sin(t*2)
  const r=9+1.3*Math.sin(t*2)
- star(c,0,0,r+1.6,'white');star(c,0,0,r,'#6652aa');star(c,0,0,r*.5,'#fff9d8')
+ star(c,0,0,r+1.8,'white');c.shadowBlur=0
+ star(c,0,0,r,'#59429f');star(c,0,0,r*.5,'#fff9d8')
  star(c,10,-8,2.8+Math.sin(t*2),'#ac8aed')
  star(c,-9,7,2.5-Math.sin(t*2),'#88bdeb')
  c.restore()
@@ -149,6 +150,9 @@ const haze=['#7685ef','#bf85fb','#5cdedf'].map(color=>{
  fog.addColorStop(0,color);fog.addColorStop(.45,color+'85');fog.addColorStop(1,color+'00')
  brush.fillStyle=fog;brush.fillRect(0,0,96,96);return tile
 })
+// Render the broad, soft dust at lower resolution, keeping the star and ribbons sharp.
+const dustWidth=5
+const mist=document.createElement('canvas').getContext('2d')
 function frame(now){
  const t=now*.003,dt=Math.min(40,now-last);last=now
  c.clearRect(0,0,innerWidth,innerHeight)
@@ -162,25 +166,36 @@ function frame(now){
  p.x+=dt*.055*Math.cos(p.y*.023+t+u*3)
  p.y+=dt*(.044*Math.sin(p.x*.021-t)-.052)
  }
+ const mw=Math.ceil(innerWidth/3),mh=Math.ceil(innerHeight/3)
+ if(mist.canvas.width!==mw||mist.canvas.height!==mh){
+  mist.canvas.width=mw;mist.canvas.height=mh
+  mist.setTransform(mw/innerWidth,0,0,mh/innerHeight,0,0)
+ }
+ mist.clearRect(0,0,innerWidth,innerHeight)
  points.forEach((p,i)=>{
  const a=(now-p.time)/1150
+ if(i%3!==0&&i!==points.length-1)return
  for(let l=0;l<3;l++){
- const r=15+65*a,phase=a*13+t+l*2
- c.globalAlpha=.15*(1-a)**2
- c.drawImage(haze[l],p.x-r+Math.cos(phase)*a*40,p.y-r+Math.sin(phase)*a*40,r*2,r*2)
+ const r=(15+65*a)*dustWidth,phase=a*13+t+l*2
+ mist.globalAlpha=.13*(1-a)**2
+ mist.drawImage(haze[l],p.x-r+Math.cos(phase)*a*40*dustWidth,p.y-r+Math.sin(phase)*a*40*dustWidth,r*2,r*2)
  }
  })
+ if(points.length){
+  c.globalAlpha=.48
+  c.drawImage(mist.canvas,0,0,innerWidth,innerHeight)
+ }
  for(let k=0;k<12;k++){
  c.beginPath()
  for(let i=0;i<points.length;i++){
- let p=points[i],age=(now-p.time)/1150,r=age*30
+ let p=points[i],age=(now-p.time)/1150,r=age*30*dustWidth
  let px=p.x+r*Math.sin(age*9+t+k*.16),py=p.y+r*Math.cos(age*7-t+k*.19)
  if(!i){c.moveTo(px,py);continue}
  c.lineTo(px,py)
  if(i%5===0||i===points.length-1){
  c.globalAlpha=(1-age)**2*(k<3?.018:.085)
  c.strokeStyle=[dark?'#72dfff':'#6c8fee','#b27bff',dark?'#ffd5ed':'#47c7c3'][k%3]
- c.lineWidth=k<3?9+age*28:1+age*3;c.stroke();c.beginPath();c.moveTo(px,py)
+ c.lineWidth=(k<3?9+age*28:1+age*3)*dustWidth;c.stroke();c.beginPath();c.moveTo(px,py)
  }
  }}
  c.globalAlpha=1
